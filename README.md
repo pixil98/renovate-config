@@ -6,7 +6,7 @@ repositories.
 | Preset | Use in | Contents |
 |---|---|---|
 | `github>pixil98/renovate-config` | every homelab repository | `config:recommended` |
-| `github>pixil98/renovate-config:kubernetes` | Flux and Kubernetes manifest repositories | The Flux, Kubernetes and CNPG `imageName` managers, image digest pinning, and one grouped PR for digest-only updates |
+| `github>pixil98/renovate-config:kubernetes` | Flux and Kubernetes manifest repositories | The Flux and Kubernetes managers, managers for CNPG `imageName` and extension image `reference`, image digest pinning, and one grouped PR for digest-only updates |
 
 A repository's `renovate.json` extends the presets it needs and keeps only the
 rules that are specific to it:

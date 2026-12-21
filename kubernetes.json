@@ -21,6 +21,15 @@
       "autoReplaceStringTemplate": "imageName: {{{depName}}}:{{#if newValue}}{{{newValue}}}{{else}}{{{currentValue}}}{{/if}}{{#if newDigest}}@{{{newDigest}}}{{/if}}",
       "datasourceTemplate": "docker",
       "versioningTemplate": "regex:^(?<compatibility>\\d+)-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
+      "description": "CNPG image volume extensions (postgresql.extensions[].image.reference), which the kubernetes manager doesn't read. Docker versioning treats the tag after the first hyphen as compatibility, so <extension version>-<pg major> tags keep the Postgres major fixed",
+      "customType": "regex",
+      "managerFilePatterns": ["/^.+\\.ya?ml$/"],
+      "matchStrings": ["reference: (?<depName>[^:\\s\"]+):(?<currentValue>[^@\\s\"]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?"],
+      "autoReplaceStringTemplate": "reference: {{{depName}}}:{{#if newValue}}{{{newValue}}}{{else}}{{{currentValue}}}{{/if}}{{#if newDigest}}@{{{newDigest}}}{{/if}}",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
     }
   ],
   "packageRules": [
